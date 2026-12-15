@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "OA Chat 中文助手",
+  "version": "1.0.0",
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "description": "非官方简体中文界面。只在 chat.openanonymity.ai 生效，使用本地词表，保留对话原文。",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "OA Chat 中文助手"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.openanonymity.ai/*"
+      ],
+      "js": [
+        "labels.js",
+        "localize.js",
+        "start.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

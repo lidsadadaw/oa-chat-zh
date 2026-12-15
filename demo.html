@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OA Chat 中文助手 · 离线预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f4;color:#18392f;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{width:min(970px,92%);margin:auto;padding:4vh 0 42px}
+header,.row,nav,.top{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:4vh}strong{font-size:18px}i{background:#12594b;padding:6px 10px;border-radius:10px;color:white;font-style:normal;margin-right:10px}small{color:#597269}
+h1{font-size:clamp(26px,4vw,38px);margin:0;letter-spacing:-.04em}p{margin:6px 0 22px;color:#48645b}button,a,textarea{font:inherit;color:inherit}a{color:#166752}
+button{cursor:pointer;border:1px solid #d9e2db;background:#fff;border-radius:9px;padding:6px 14px}button:hover{border-color:#288d72}nav{border:1px solid #c7d9d1;border-radius:13px;padding:4px;gap:0}
+nav button{background:none;border:0;font-size:14px}nav button[aria-pressed=true]{background:#12594b;color:white}article{border-radius:19px;overflow:hidden;background:white;box-shadow:0 12px 32px #13342d0b;border:1px solid #d7e4dc;display:grid;grid-template-columns:1fr 320px}
+.chat{padding:24px;display:flex;flex-direction:column;gap:22px}.dialog{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:8px 0}.bubble{background:#e3f1eb;border-radius:16px 16px 4px 16px;padding:10px 18px;align-self:flex-end}
+#settings-menu{border-left:1px solid #dfe8e2;padding:22px 24px;background:#fbfcfb}.row{font-size:14px;border-top:1px solid #ebefed;padding:11px 0;flex-wrap:wrap}.row span+span{background:#e8f0eb;border-radius:6px;padding:1px 9px}
+h3{margin:16px 0 6px;font-size:13px;color:#507368;font-weight:500}h2{font-size:18px;margin:0 0 5px}
+.composer{border:1px solid #d0dfd8;border-radius:14px;padding:12px 16px}textarea{width:100%;border:none;resize:none;outline:none;background:transparent}.tools{display:flex;gap:10px;flex-wrap:wrap}.tools span{background:#f3f6f4;border-radius:7px;padding:4px 8px;font-size:13px}
+details{margin:22px 0;background:white;border:1px solid #d7e4dc;padding:16px 22px;border-radius:14px}summary{font-weight:600;cursor:pointer}li{margin:6px 0}code{color:#145143;background:#edf4ef;padding:3px 6px;border-radius:5px;overflow-wrap:anywhere}
+@media(max-width:720px){article{grid-template-columns:1fr}#settings-menu{border:0;border-top:1px solid #dfe8e2}.chat{padding:16px}header{flex-wrap:wrap}.top{font-size:14px}nav button{padding:5px 10px}strong{font-size:16px}}
+</style>
+</head><body><main>
+<header><strong><i>译</i>OA Chat 中文助手</strong><nav aria-label="界面语言"><button id="zh" aria-pressed="true">简体中文</button><button id="en" aria-pressed="false">English</button></nav></header>
+<h1>切换界面语言，保留对话原文</h1>
+<p>用右上角的开关比较中英文。下方是离线示例，使用扩展的实际词表和翻译逻辑，不会向 AI 发送消息。</p>
+<article><div class="chat">
+<div class="top"><b id="new-chat-btn">New Chat</b><span><span id="model-picker-btn">Select Model</span>　⌄</span></div>
+<div class="dialog" id="messages-container"><div class="bubble">What does “Settings” mean?</div><div><small>OA Chat · 示例回复</small><br>“Settings” 是“设置”的意思。你可以在那里调整主题、字体和隐私选项。</div></div>
+<div class="composer"><textarea readonly id="message-input" aria-label="输入框示例" placeholder="Ask anything"></textarea><div class="tools"><span id="file-upload-btn">Attach files</span><span id="search-toggle">Web search</span><span id="chat-mode-toggle">Parallel</span></div></div></div>
+<aside id="settings-menu"><h2>Settings</h2>
+<h3>Chat options</h3><div class="row"><span>Response mode</span><span>Chat</span></div><div class="row"><span>Use memories in replies</span><span>Off</span></div>
+<h3>Appearance</h3><div class="row"><span>Theme</span><span>System</span></div><div class="row"><span>Layout</span><span>Bubbles</span></div>
+<h3>Privacy</h3><div class="row"><span>Scrub prompt</span><span>Tab × 2</span></div><div class="row"><span>Zero data retention</span><span>On</span></div></aside></article>
+<details open><summary>在 Chrome 或 Edge 上安装</summary><ol>
+<li>下载并解压项目，找到直接包含 manifest.json 的文件夹。</li>
+<li>在地址栏打开 <code>chrome://extensions</code> 或 <code>edge://extensions</code>，开启“开发者模式”。</li>
+<li>选择“加载已解压的扩展程序”，选中含有 <code>manifest.json</code> 的文件夹。请保留该文件夹。</li>
+<li>打开或刷新 <a href="https://chat.openanonymity.ai/" target="_blank" rel="noopener noreferrer">OA Chat 官网 ↗</a>，从浏览器扩展菜单打开中文助手即可切换语言。</li>
+</ol><small>非官方扩展 · 仅匹配 OA Chat 官网 · 未收录的文本会保留英文。示例中的开关状态不代表你账户的隐私设置。</small></details>
+</main>
+<script src="labels.js"></script><script src="localize.js"></script><script src="demo.js"></script></body></html>
+

@@ -1,2 +1,40 @@
-# oa-chat-zh
-OA Chat 中文助手 · Unofficial Simplified Chinese UI for OA Chat on Chrome and Edge. Local dictionary, no remote translation calls.
+# OA Chat 中文助手
+
+[English](README.en.md) · [MIT 许可](LICENSE) · [离线预览源码](demo.html)
+
+为 [OA Chat](https://chat.openanonymity.ai/) 提供简体中文界面的非官方 Chrome / Edge 扩展，采用 Manifest V3。无需构建，不依赖第三方翻译服务。
+
+## 安装和使用
+
+1. 在 GitHub 仓库选择 **Code → Download ZIP**，解压到准备长期保留的位置。若已有源码文件夹，可直接使用。
+2. 在电脑上打开 Chrome 的 `chrome://extensions` 或 Edge 的 `edge://extensions`，开启“开发者模式”。
+3. 点击“加载已解压的扩展程序”，选择直接包含 manifest.json 的文件夹。
+4. 刷新 OA Chat。点击浏览器工具栏上的扩展图标，选择“OA Chat 中文助手”，即可开关汉化。首次加载默认开启。安装和切换语言无需钱包或充值。
+5. 停用或移除扩展后，刷新已打开的页面即可还原。若更改源码，先在扩展管理页重新加载扩展，再刷新页面。
+
+## 覆盖范围
+
+- 登录方式、部分常见问题、聊天侧栏、搜索、模型选择、设置、记忆和隐私提示。
+- 使用本地词表精确匹配控件。未识别的文本、部分说明段落、模型名称和交易步骤会保留原文。官网更新后可能需要同步调整词表和控件选择器。
+- 扩展只改界面文字，不改变 OA 的隐私设置、收费、模型请求或服务条款。涉及费用、签名、隐私承诺和授权时，请关闭汉化以核对原文。
+- 本项目独立开发，未获 Open Anonymity 官方背书。没有奖励或空投承诺。
+
+## 权限与实现
+
+内容脚本只匹配 https://chat.openanonymity.ai/* 顶层页面。浏览器会提示可读取和修改该站点的页面数据。脚本通过控件白名单定位文字，跳过已知的对话、历史标题、输入值、附件和模型列表。只在扩展本地存储中保存 enabled 开关。无后台服务、远程代码或统计请求。扩展内的“打开 OA Chat”链接在点击后访问官网。
+
+- labels.js 保存英文到简体中文的词表。
+- localize.js 处理标签、占位符、辅助说明、动态插入和切换恢复。
+- start.js 连接浏览器本地设置。
+- popup.html 和 popup.js 提供语言切换。
+- tests/check.html 可直接用浏览器打开，在模拟控件上测试，无需安装或登录。运行时不会连接官网。
+
+## 验证边界
+
+控件结构参考 [公开界面模板](https://github.com/OpenAnonymity/oa-chat/blob/main/chat/index.html) 及官网公开页面。离线测试使用 DOM 模拟与浏览器存储替身，未在登录后的官网进行端到端验证。内置的自检页仅覆盖常用场景。
+
+## 预览与贡献
+
+解压后双击 `demo.html`，切换中文与 English，观察示例消息是否保持原文。也可以打开 `tests/check.html` 运行 7 项检查。两个页面均可离线使用。
+
+欢迎在本仓库提出更自然的中文译法。请写出页面位置、英文标签、建议译文和浏览器版本。请用虚构例子，避免上传真实聊天内容、账户信息、钱包地址或密钥。修改翻译时，请保留费用、数据留存与授权提示中的限制条件。

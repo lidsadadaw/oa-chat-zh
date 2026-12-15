@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<title>OA Chat 中文助手</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;width:308px;color:#193730;background:#f5f8f5;font:14px/1.6 "Microsoft YaHei",sans-serif}
+header,section{display:flex;align-items:center;gap:11px}header b{font-size:17px}i{background:#135749;color:white;padding:4px 8px;font:600 18px/1.6 sans-serif;border-radius:10px}
+section{padding:14px;background:white;border:1px solid #d7e3de;border-radius:12px;margin:18px 0 12px;justify-content:space-between}
+button{background:#d5dedb;padding:3px;width:44px;border:0;border-radius:22px;cursor:pointer}button:before{display:block;content:"";background:white;height:19px;width:19px;border-radius:50%}button[aria-checked=true]{background:#17705a}button[aria-checked=true]:before{margin-left:auto}
+p,small{color:#50695f;font-size:12px}p{margin:0 0 14px}a{display:block;background:#135749;color:white;text-align:center;border-radius:9px;padding:10px;text-decoration:none}
+</style></head><body>
+<header><i>译</i><div><b>OA Chat 中文助手</b><br><small>非官方扩展 · 本地词表</small></div></header>
+<section><div>简体中文界面<br><small id="status" aria-live="polite">正在读取设置…</small></div><button disabled type="button" role="switch" id="toggle" aria-label="简体中文界面" aria-checked="false"></button></section>
+<p>仅在 chat.openanonymity.ai 生效。保留对话原文，首次安装后请刷新已打开的页面。</p>
+<a href="https://chat.openanonymity.ai/" target="_blank" rel="noopener noreferrer">打开 OA Chat ↗</a>
+<script src="popup.js"></script>
+</body></html>
